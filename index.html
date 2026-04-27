@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliança Miura ❤️ Fabi</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(270deg,#ff9a9e,#fad0c4,#fbc2eb);background-size:600% 600%;animation:gradient 10s ease infinite;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+@keyframes gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}.bg-names{position:absolute;width:200%;height:200%;top:-50%;left:-50%;display:flex;flex-wrap:wrap;opacity:.08;font-size:28px;transform:rotate(-20deg)} .bg-names span{margin:10px 20px;animation:blink 2s infinite alternate} @keyframes blink{from{opacity:.05}to{opacity:.2}}
+
+.card{background:rgba(255,255,255,.92);padding:30px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-width:420px;animation:float 4s ease-in-out infinite;text-align:center;z-index:2} @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-15px)}100%{transform:translateY(0)}}
+
+.heart{font-size:42px;animation:pulse 1s infinite} @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+.btn{margin-top:15px;padding:12px 25px;border:none;border-radius:12px;background:#ff6b81;color:#fff;font-size:16px;cursor:pointer;transition:.3s} .btn:hover{transform:scale(1.15);background:#ff4757}
+
+.sound-icon{position:fixed;top:20px;right:20px;width:50px;height:50px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:5;box-shadow:0 5px 15px rgba(0,0,0,.3);transition:.3s} .sound-icon:hover{transform:scale(1.2)} .fade-out{opacity:0;transform:scale(0.5)}
+
+.secret{display:none;margin-top:15px;font-size:14px;opacity:.9}
+
+.fireworks{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none} .spark{position:absolute;width:6px;height:6px;background:white;border-radius:50%;animation:explode 1.2s ease-out forwards} @keyframes explode{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+
+.items{position:absolute;bottom:-50px;font-size:26px;animation:riseItems linear forwards} @keyframes riseItems{0%{transform:translateY(0) scale(0.5);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+
+/* TEXTO GIGANTE */ .big-name,.accepted{ position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); font-size:60px; font-weight:bold; color:#fff; text-shadow:0 0 20px #ff4d6d,0 0 40px #fff; z-index:999; transition:.5s; pointer-events:none; } .big-name.show,.accepted.show{ transform:translate(-50%,-50%) scale(1); animation:pulseBig 1s infinite; } @keyframes pulseBig{ 0%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.1)} 100%{transform:translate(-50%,-50%) scale(1)} }
+
+/* chuva de nomes */ .name-rain{ position:fixed; top:-50px; font-size:22px; color:white; opacity:.8; animation:fall 4s linear forwards; pointer-events:none; } @keyframes fall{ to{transform:translateY(110vh);opacity:0} } </style>
+
+</head>
+<body><div class="sound-icon" id="soundIcon" onclick="startMusic()">🔊</div><div class="bg-names" id="bgNames"></div>
+<div class="fireworks" id="fireworks"></div><div class="big-name" id="bigName">FABI ❤️ MIURA</div>
+<div class="accepted" id="accepted">💍 ACEITOU A ALIANÇA 💍</div><div class="card">
+<h1>💍 Web Aliança</h1>
+<div class="heart">❤️</div><p>Eu, <strong>Miura</strong>, oficialmente sou seu, <strong>Fabi</strong>.</p>
+<p>Essa aliança é mais forte que qualquer Wi-Fi ruim 😤📶</p><p>💖 100% seu</p><button class="btn" onclick="startExperience()">Aceitar 💍</button>
+
+<button class="btn" id="secretBtn" onclick="showSecret()" style="display:none;">Clique aqui 😏</button>
+
+<div class="secret" id="secretMsg">
+  essa é a prova que você é mais incrível do que imagina 😏❤️
+</div>
+</div><audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c6a4a0d3f.mp3?filename=romantic-love-ambient-11047.mp3" type="audio/mpeg">
+</audio><script>
+const bg=document.getElementById('bgNames');
+for(let i=0;i<100;i++){
+  let s=document.createElement('span');
+  s.innerText='Miura ❤️ Fabi';
+  s.style.animationDelay=Math.random()*2+'s';
+  bg.appendChild(s);
+}
+
+function startMusic(){
+  const music=document.getElementById('music');
+  const icon=document.getElementById('soundIcon');
+
+  music.volume=0;
+  music.play();
+
+  let vol=0;
+  const fade=setInterval(()=>{
+    if(vol<1){vol+=0.05;music.volume=vol;}else clearInterval(fade);
+  },200);
+
+  icon.classList.add('fade-out');
+  setTimeout(()=>icon.style.display='none',300);
+}
+
+function startExperience(){
+  startMusic();
+
+  setInterval(launchFireworks,500);
+  launchLoveBurst();
+
+  // nome gigante
+  const big=document.getElementById('bigName');
+  big.classList.add('show');
+  setTimeout(()=>big.classList.remove('show'),3000);
+
+  // ACEITOU gigante
+  const acc=document.getElementById('accepted');
+  setTimeout(()=>{
+    acc.classList.add('show');
+    setTimeout(()=>acc.classList.remove('show'),3000);
+  },500);
+
+  // chuva de nomes
+  let rain=0;
+  const rainInt=setInterval(()=>{
+    spawnNameRain();
+    rain++;
+    if(rain>15)clearInterval(rainInt);
+  },200);
+
+  // amor normal
+  let c=0;
+  const loveInt=setInterval(()=>{
+    launchLoveItems(10);
+    c++;
+    if(c>10)clearInterval(loveInt);
+  },400);
+
+  setTimeout(()=>{
+    document.getElementById('secretBtn').style.display='inline-block';
+  },4000);
+}
+
+function spawnNameRain(){
+  const el=document.createElement('div');
+  el.className='name-rain';
+  el.innerText='Fabi ❤️ Miura';
+  el.style.left=Math.random()*window.innerWidth+'px';
+  el.style.animationDuration=(3+Math.random()*2)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+
+function launchLoveBurst(){launchLoveItems(60)}
+
+function launchLoveItems(qtd=20){
+  const emojis=['❤️','🌹','🍫','💐','💖','🌸'];
+  for(let i=0;i<qtd;i++){
+    const item=document.createElement('div');
+    item.className='items';
+    item.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*window.innerWidth+'px';
+    item.style.animationDuration=(2.5+Math.random()*2)+'s';
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),5000);
+  }
+}
+
+function showSecret(){
+  document.getElementById('secretMsg').style.display='block';
+}
+
+function launchFireworks(){
+  const c=document.getElementById('fireworks');
+  for(let i=0;i<20;i++){
+    let sp=document.createElement('div');
+    sp.className='spark';
+    sp.style.setProperty('--x',(Math.random()-.5)*400+'px');
+    sp.style.setProperty('--y',(Math.random()-.5)*400+'px');
+    sp.style.left=Math.random()*window.innerWidth+'px';
+    sp.style.top=Math.random()*window.innerHeight+'px';
+    c.appendChild(sp);
+    setTimeout(()=>sp.remove(),1200);
+  }
+}
+</script></body>
+</html>
